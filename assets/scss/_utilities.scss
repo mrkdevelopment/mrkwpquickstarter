@@ -1,0 +1,68 @@
+// Colors
+:root .has-very-light-gray-background-color { background-color: #eee; }
+:root .has-very-dark-gray-background-color { background-color: #313131; }
+:root .has-very-light-gray-color { color: #eee; }
+:root .has-very-dark-gray-color { color: #313131; }
+
+// Gradients
+:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background { background: linear-gradient(135deg, #00d084, #0693e3); }
+:root .has-purple-crush-gradient-background { background: linear-gradient(135deg, #34e2e4, #4721fb 50%, #ab1dfe); }
+:root .has-hazy-dawn-gradient-background { background: linear-gradient(135deg, #faaca8, #dad0ec); }
+:root .has-subdued-olive-gradient-background { background: linear-gradient(135deg, #fafae1, #67a671); }
+:root .has-atomic-cream-gradient-background { background: linear-gradient(135deg, #fdd79a, #004a59); }
+:root .has-nightshade-gradient-background { background: linear-gradient(135deg, #330968, #31cdcf); }
+:root .has-midnight-gradient-background { background: linear-gradient(135deg, #020381, #2874fc); }
+
+// Borders
+html :where(.has-border-color) { border-style: solid; }
+html :where([style*="border-top-color"]) { border-top-style: solid; }
+html :where([style*="border-right-color"]) { border-right-style: solid; }
+html :where([style*="border-bottom-color"]) { border-bottom-style: solid; }
+html :where([style*="border-left-color"]) { border-left-style: solid; }
+html :where([style*="border-width"]) { border-style: solid; }
+html :where([style*="border-top-width"]) { border-top-style: solid; }
+html :where([style*="border-right-width"]) { border-right-style: solid; }
+html :where([style*="border-bottom-width"]) { border-bottom-style: solid; }
+html :where([style*="border-left-width"]) { border-left-style: solid; }
+
+html :where(img[class*="wp-image-"]) { height: auto; max-width: 100%; }
+
+// Admin Toolbar Spacing Fix
+html :where(.is-position-sticky) {
+    --wp-admin--admin-bar--position-offset: var(--wp-admin--admin-bar--height, 0px);
+}
+
+@media screen and (max-width: 600px) {
+    html :where(.is-position-sticky) {
+        --wp-admin--admin-bar--position-offset: 0px;
+    }
+}
+
+// Screen Reader
+.screen-reader-text {
+    border: 0;
+    clip-path: inset(50%);
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    width: 1px;
+    word-wrap: normal !important;
+}
+
+.screen-reader-text:focus {
+    background-color: #ddd;
+    clip-path: none;
+    color: #444;
+    display: block;
+    font-size: 1em;
+    height: auto;
+    left: 5px;
+    line-height: normal;
+    padding: 15px 23px 14px;
+    text-decoration: none;
+    top: 5px;
+    width: auto;
+    z-index: 100000;
+}

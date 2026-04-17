@@ -1,0 +1,161 @@
+// Site Blocks & Global Padding
+.wp-site-blocks {
+    padding-top: var(--wp--style--root--padding-top);
+    padding-bottom: var(--wp--style--root--padding-bottom);
+}
+
+.has-global-padding {
+    padding-right: var(--wp--style--root--padding-right);
+    padding-left: var(--wp--style--root--padding-left);
+}
+
+.has-global-padding > .alignfull {
+    margin-right: calc(var(--wp--style--root--padding-right) * -1);
+    margin-left: calc(var(--wp--style--root--padding-left) * -1);
+}
+
+.has-global-padding :where(:not(.alignfull.is-layout-flow) > .has-global-padding:not(.wp-block-block, .alignfull)) {
+    padding-right: 0;
+    padding-left: 0;
+}
+
+.has-global-padding :where(:not(.alignfull.is-layout-flow) > .has-global-padding:not(.wp-block-block, .alignfull)) > .alignfull {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.wp-site-blocks > .alignleft { float: left; margin-right: 2em; }
+.wp-site-blocks > .alignright { float: right; margin-left: 2em; }
+.wp-site-blocks > .aligncenter { justify-content: center; margin-left: auto; margin-right: auto; }
+
+:where(.wp-site-blocks) > :first-child { margin-block-start: 0; }
+:where(.wp-site-blocks) > :last-child { margin-block-end: 0; }
+
+// Flow Layout
+:root :where(.is-layout-flow) > :first-child { margin-block-start: 0; }
+:root :where(.is-layout-flow) > :last-child { margin-block-end: 0; }
+:root :where(.is-layout-flow) > * { margin-block-start: var(--wp--preset--spacing--small); margin-block-end: 0; }
+
+.is-layout-flow > .alignleft { float: left; margin-inline-start: 0; margin-inline-end: 2em; }
+.is-layout-flow > .alignright { float: right; margin-inline-start: 2em; margin-inline-end: 0; }
+.is-layout-flow > .aligncenter { margin-left: auto !important; margin-right: auto !important; }
+
+// Constrained Layout
+:root :where(.is-layout-constrained) > :first-child { margin-block-start: 0; }
+:root :where(.is-layout-constrained) > :last-child { margin-block-end: 0; }
+:root :where(.is-layout-constrained) > * { margin-block-start: var(--wp--preset--spacing--small); margin-block-end: 0; }
+
+.is-layout-constrained > .alignleft { float: left; margin-inline-start: 0; margin-inline-end: 2em; }
+.is-layout-constrained > .alignright { float: right; margin-inline-start: 2em; margin-inline-end: 0; }
+.is-layout-constrained > .aligncenter { margin-left: auto !important; margin-right: auto !important; }
+
+.is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull)) {
+    max-width: var(--wp--style--global--content-size);
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+.is-layout-constrained > .alignwide {
+    max-width: var(--wp--style--global--wide-size);
+}
+
+// Flex Layout
+:root :where(.is-layout-flex) { gap: var(--wp--preset--spacing--small); }
+body .is-layout-flex { display: flex; }
+.is-layout-flex { flex-wrap: wrap; align-items: center; }
+.is-layout-flex > :is(*, div) { margin: 0; }
+
+// Grid Layout
+:root :where(.is-layout-grid) { gap: var(--wp--preset--spacing--small); }
+body .is-layout-grid { display: grid; }
+.is-layout-grid > :is(*, div) { margin: 0; }
+
+// Groups
+.wp-block-group { box-sizing: border-box; }
+:where(.wp-block-group.wp-block-group-is-layout-constrained) { position: relative; }
+
+.wp-block-group.alignfull, .editor-styles-wrapper .wp-block-group.alignfull {
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-left: var(--wp--preset--spacing--large);
+    padding-right: var(--wp--preset--spacing--large);
+}
+
+.wp-block-group.is-style-shadow {
+    box-shadow: 0px 48px 64px -20px rgba(0, 0, 0, 0.2);
+}
+
+.wp-block-group.has-background.alignwide {
+    max-width: calc(var(--wp--style--global--wide-size) + (var(--wp--preset--spacing--x-large) + var(--wp--preset--spacing--x-large))) !important;
+    padding-left: var(--wp--preset--spacing--x-large);
+    padding-right: var(--wp--preset--spacing--x-large);
+}
+
+// Columns
+.wp-block-columns {
+    align-items: normal !important;
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap !important;
+}
+
+@media (min-width: 782px) {
+    .wp-block-columns { flex-wrap: nowrap !important; }
+}
+
+.wp-block-columns.are-vertically-aligned-top { align-items: flex-start; }
+.wp-block-columns.are-vertically-aligned-center { align-items: center; }
+.wp-block-columns.are-vertically-aligned-bottom { align-items: flex-end; }
+
+@media (max-width: 781px) {
+    .wp-block-columns:not(.is-not-stacked-on-mobile) > .wp-block-column { flex-basis: 100% !important; }
+}
+
+@media (min-width: 782px) {
+    .wp-block-columns:not(.is-not-stacked-on-mobile) > .wp-block-column { flex-basis: 0; flex-grow: 1; }
+    .wp-block-columns:not(.is-not-stacked-on-mobile) > .wp-block-column[style*="flex-basis"] { flex-grow: 0; }
+}
+
+.wp-block-columns.is-not-stacked-on-mobile { flex-wrap: nowrap !important; }
+.wp-block-columns.is-not-stacked-on-mobile > .wp-block-column { flex-basis: 0; flex-grow: 1; }
+.wp-block-columns.is-not-stacked-on-mobile > .wp-block-column[style*="flex-basis"] { flex-grow: 0; }
+
+:where(.wp-block-columns) { margin-bottom: 1.75em; }
+:where(.wp-block-columns.has-background) { padding: 1.25em 2.375em; }
+
+.wp-block-column {
+    flex-grow: 1;
+    min-width: 0;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+.wp-block-column.is-vertically-aligned-top { align-self: flex-start; }
+.wp-block-column.is-vertically-aligned-center { align-self: center; }
+.wp-block-column.is-vertically-aligned-bottom { align-self: flex-end; }
+.wp-block-column.is-vertically-aligned-stretch { align-self: stretch; }
+.wp-block-column.is-vertically-aligned-bottom, .wp-block-column.is-vertically-aligned-center, .wp-block-column.is-vertically-aligned-top { width: 100%; }
+
+// Equal Height Columns
+.is-style-equal-height > div {
+    display: flex;
+    align-self: stretch !important;
+    align-content: stretch !important;
+    width: 100%;
+    flex-direction: column;
+}
+
+.is-style-equal-height > div > div {
+    width: 100%;
+    height: 100%;
+}
+
+@media only screen and (max-width: 781px) {
+    .is-style-mobile-columns-reverse { flex-direction: column-reverse; }
+}
+
+// Justifications
+.items-justified-left { justify-content: flex-start; }
+.items-justified-center { justify-content: center; }
+.items-justified-right { justify-content: flex-end; }
+.items-justified-space-between { justify-content: space-between; }

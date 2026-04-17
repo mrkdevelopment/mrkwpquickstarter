@@ -1,0 +1,20 @@
+{
+  "name": "mrkwp-quick-starter",
+  "version": "1.0.1",
+  "description": "Quick Starter Kadence Child Theme",
+  "scripts": {
+    "lint:css": "stylelint \"assets/scss/**/*.scss\"",
+    "lint:css:fix": "stylelint \"assets/scss/**/*.scss\" --fix",
+    "build:css": "sass assets/scss/style.scss style.css --style=expanded --no-source-map",
+    "watch:css": "sass assets/scss/style.scss style.css --watch",
+    "build": "npm run build:css",
+    "bundle": "npm run build && zip -r mrkwpquickstarter.zip . -x \"node_modules/*\" \"assets/scss/*\" \"package.json\" \"package-lock.json\" \".stylelintrc.json\" \".git/*\""
+  },
+  "author": "MRK WP",
+  "license": "GPL-3.0-or-later",
+  "devDependencies": {
+    "sass": "^1.71.1",
+    "stylelint": "^16.2.1",
+    "stylelint-config-standard-scss": "^13.0.0"
+  }
+}
